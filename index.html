@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Tetris</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #game { width: 200px; height: 400px; background-color: #eee; position: relative; }
+        .block { width: 20px; height: 20px; position: absolute; }
+        .text { color: white; font-size: 12px; position: absolute; }
+    </style>
+</head>
+<body>
+    <h1>Custom Tetris Game</h1>
+    <div id="game"></div>
+    <script>
+        const gameElement = document.getElementById('game');
+        const boardWidth = 10;
+        const boardHeight = 20;
+        const colors = ['cyan', 'blue', 'orange', 'yellow', 'green', 'purple', 'red'];
+
+        let board = Array.from({ length: boardHeight }, () => Array(boardWidth).fill(0));
+
+        // Define Tetromino shapes
+        const tetrominos = {
+            I: [[1, 1, 1, 1]],
+            J: [[1, 0, 0], [1, 1, 1]],
+            L: [[0, 0, 1], [1, 1, 1]],
+            O: [[1, 1], [1, 1]],
+            S: [[0, 1, 1], [1, 1, 0]],
+            T: [[0, 1, 0], [1, 1, 1]],
+            Z: [[1, 1, 0], [0, 1, 1]],
+        };
+
+        // Function to render the game board
+        function render() {
+            gameElement.innerHTML = '';
+            for (let row = 0; row < boardHeight; row++) {
+                for (let col = 0; col < boardWidth; col++) {
+                    if (board[row][col] !== 0) {
+                        const block = document.createElement('div');
+                        block.className = 'block';
+                        block.style.backgroundColor = colors[board[row][col] - 1];
+                        block.style.left = col * 20 + 'px';
+                        block.style.top = row * 20 + 'px';
+                        gameElement.appendChild(block);
+                    }
+                }
+            }
+        }
+
+        // Function to add text rendering in blocks
+        function renderText(row, col, text) {
+            const textElement = document.createElement('div');
+            textElement.className = 'text';
+            textElement.innerText = text;
+            textElement.style.left = col * 20 + 2 + 'px';
+            textElement.style.top = row * 20 + 2 + 'px';
+            gameElement.appendChild(textElement);
+        }
+
+        // Function to create random Tetromino
+        function randomTetromino() {
+            const keys = Object.keys(tetrominos);
+            const type = keys[Math.floor(Math.random() * keys.length)];
+            return { shape: tetrominos[type], color: colors[keys.indexOf(type)] };
+        }
+
+        // Game logic...
+        // Improved rotation handling
+        function rotate(shape) {
+            return shape[0].map((val, index) => shape.map(row => row[index]).reverse());
+        }
+
+        // Initial call to render the game
+        render();
+    </script>
+</body>
+</html>
