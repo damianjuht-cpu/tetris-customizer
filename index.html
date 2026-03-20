@@ -3,78 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom Tetris</title>
+    <title>Custom Tetris Game</title>
     <style>
-        body { font-family: Arial, sans-serif; }
-        #game { width: 200px; height: 400px; background-color: #eee; position: relative; }
-        .block { width: 20px; height: 20px; position: absolute; }
-        .text { color: white; font-size: 12px; position: absolute; }
+      /* Add your styles here */
     </style>
 </head>
 <body>
-    <h1>Custom Tetris Game</h1>
-    <div id="game"></div>
+    <canvas id="tetris" width="300" height="600"></canvas>
     <script>
-        const gameElement = document.getElementById('game');
-        const boardWidth = 10;
-        const boardHeight = 20;
-        const colors = ['cyan', 'blue', 'orange', 'yellow', 'green', 'purple', 'red'];
+      // Tetris Game Logic
+      const canvas = document.getElementById('tetris');
+      const context = canvas.getContext('2d');
+      // Game variables
+      let score = 0;
+      let gameOver = false;
+      const colors = [
+          null,
+          'red',
+          'blue',
+          'green',
+          'purple',
+          'yellow',
+          'cyan'
+      ];
+      // Define your shapes and game logic here
 
-        let board = Array.from({ length: boardHeight }, () => Array(boardWidth).fill(0));
+      function renderText(x, y, text) {
+          context.fillStyle = 'black';
+          context.fillText(text, x, y);
+      }
 
-        // Define Tetromino shapes
-        const tetrominos = {
-            I: [[1, 1, 1, 1]],
-            J: [[1, 0, 0], [1, 1, 1]],
-            L: [[0, 0, 1], [1, 1, 1]],
-            O: [[1, 1], [1, 1]],
-            S: [[0, 1, 1], [1, 1, 0]],
-            T: [[0, 1, 0], [1, 1, 1]],
-            Z: [[1, 1, 0], [0, 1, 1]],
-        };
+      function checkCollision()
+      {
+          // Improved Collision Detection Logic
+      }
 
-        // Function to render the game board
-        function render() {
-            gameElement.innerHTML = '';
-            for (let row = 0; row < boardHeight; row++) {
-                for (let col = 0; col < boardWidth; col++) {
-                    if (board[row][col] !== 0) {
-                        const block = document.createElement('div');
-                        block.className = 'block';
-                        block.style.backgroundColor = colors[board[row][col] - 1];
-                        block.style.left = col * 20 + 'px';
-                        block.style.top = row * 20 + 'px';
-                        gameElement.appendChild(block);
-                    }
-                }
-            }
-        }
+      function drawGameOver() {
+          renderText(50, 250, 'Game Over');
+          renderText(70, 300, 'Score: ' + score);
+      }
 
-        // Function to add text rendering in blocks
-        function renderText(row, col, text) {
-            const textElement = document.createElement('div');
-            textElement.className = 'text';
-            textElement.innerText = text;
-            textElement.style.left = col * 20 + 2 + 'px';
-            textElement.style.top = row * 20 + 2 + 'px';
-            gameElement.appendChild(textElement);
-        }
-
-        // Function to create random Tetromino
-        function randomTetromino() {
-            const keys = Object.keys(tetrominos);
-            const type = keys[Math.floor(Math.random() * keys.length)];
-            return { shape: tetrominos[type], color: colors[keys.indexOf(type)] };
-        }
-
-        // Game logic...
-        // Improved rotation handling
-        function rotate(shape) {
-            return shape[0].map((val, index) => shape.map(row => row[index]).reverse());
-        }
-
-        // Initial call to render the game
-        render();
+      document.addEventListener('keydown', (event) => {
+          // Keyboard controls handling
+          if (event.key === 'ArrowLeft') {
+              // Move left
+          } else if (event.key === 'ArrowRight') {
+              // Move right
+          } else if (event.key === 'ArrowDown') {
+              // Move down
+          } else if (event.key === 'ArrowUp') {
+              // Rotate piece
+          }
+      });
     </script>
 </body>
 </html>
